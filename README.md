@@ -2,11 +2,6 @@
 
 ![Esquema del circuito](./circuito.png)
 
-<video src="./video_explicativo.mp4" controls width="480">
-  Tu navegador no soporta vídeo embebido. Puedes descargarlo desde
-  <a href="./video_explicativo.mp4">este enlace</a>.
-</video>
-
 ## Detalles de la implementación
 
 He implementado la práctica usando una máquina de estados con un enum para los estados principales y otro para los sub-menús de admin. Para el botón de reset/admin usé una interrupción hardware en modo CHANGE que detecta cuando se pulsa y cuando se suelta. En la ISR solo marco el tiempo de inicio y fin con variables volatile, y luego en el loop principal evalúo la duración de la pulsación: si son 2-3 segundos reinicia el servicio, si son 5+ segundos entra o sale de admin. El watchdog lo configuré a 8 segundos y lo reseteo al inicio de cada loop para que si algo se bloquea, el sistema se reinicie automáticamente.
